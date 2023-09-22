@@ -1,4 +1,4 @@
-## Supported spreadsheet features
+## Supported spreadsheet functionality
 
 Cell data types
 - `string`
