@@ -31,7 +31,7 @@ Data validations for
 Other
 - Formulas
 - Merging cells
-- Notes (plain text only)
+- Plain-text notes (formerly called "comments" in earlier versions of Excel)
 
 \
 Something missing? New features will be prioritized from the list of issues: https://github.com/sveinungf/spreadcheetah/issues
