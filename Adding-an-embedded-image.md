@@ -7,7 +7,7 @@ To use the image in a worksheet, call `Spreadsheet.AddImage(ImageCanvas canvas, 
 _Note: When running on .NET Framework you might need to call e.g. `ImageCanvas.OriginalSize("B3".AsSpan())` instead._
 
 
-### Example:
+### Example
 ```cs
 await using var spreadsheet = await Spreadsheet.CreateNewAsync(outputStream);
 var embeddedImage = await spreadsheet.EmbedImageAsync(imageStream);
@@ -19,6 +19,6 @@ spreadsheet.AddImage(canvas, embeddedImage);
 await spreadsheet.FinishAsync();
 ```
 
-### Result:
+### Result
 
 ![Screenshot 2023-12-08 230939](https://github.com/sveinungf/spreadcheetah/assets/2733134/93905644-cca3-42f9-995b-3c88f97a92a3)
