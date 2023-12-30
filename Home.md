@@ -32,6 +32,7 @@ Other
 - Formulas
 - Merging cells
 - Plain-text notes (formerly called "comments" in earlier versions of Excel)
+- [Adding embedded images](https://github.com/sveinungf/spreadcheetah/wiki/Adding-an-embedded-image)
 
 \
 Something missing? New features will be prioritized from the list of issues: https://github.com/sveinungf/spreadcheetah/issues
