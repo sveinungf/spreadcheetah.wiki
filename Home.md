@@ -18,6 +18,7 @@ Worksheet options
 - Setting column width
 - Setting row height
 - Freezing columns and rows
+- Hiding columns
 - Hiding worksheets
 - Auto filter
 
