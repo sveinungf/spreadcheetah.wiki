@@ -99,7 +99,7 @@ public class Person
 
 Here the `MiddleName` property implicitly gets a column order value of 2. Note that `LastName` will be in the third column, since column order values just decides the ordering, and not the actual column number.
 
-## Column headers
+## Column header
 A common use case is to first create a header row before creating rows with values. The source generator can be used to generate the header names as well. `Spreadsheet` has an `AddHeaderRowAsync` method that will add a row of header names to the worksheet. Similarly to `AddAsRowAsync`, the generated metadata type must be passed as an argument. An optional `StyleId` can also be passed as the second argument.
 
 Here is an example:
@@ -147,3 +147,69 @@ public class Person
 ```
 
 If there are multiple translations for the resource, then similarly to a call to `MyResources.Header_FirstName` directly, the current culture will determine which translation gets used. Note that the resource file must have a public access modifier. This feature is not just limited to resource files, and can also similarly reference other public static properties.
+
+## Cell style
+To have style on a cell when using the source generator, you need to create a named style on `Spreadsheet`, and then reference the style name in the `CellStyle` attribute. The named style must be created before the first call to `AddAsRowAsync`.
+
+Here is an example of how to get the last name of `Person` in bold:
+```csharp
+public class Person
+{
+    [CellStyle("My bold style")]
+    public string LastName { get; set; }
+
+    public string FirstName { get; set; }
+
+    public string? MiddleName { get; set; }
+}
+```
+
+```csharp
+await using var spreadsheet = await Spreadsheet.CreateNewAsync(stream);
+await spreadsheet.StartWorksheetAsync("Sheet 1");
+
+var style = new Style { Font = { Bold = true } };
+
+// This adds a named style
+spreadsheet.AddStyle(style, "My bold style");
+
+var person = new Person
+{
+    FirstName = "Ola",
+    LastName = "Nordmann"
+};
+
+await spreadsheet.AddAsRowAsync(person, PersonContext.Default.Person);
+
+await spreadsheet.FinishAsync();
+```
+
+If the named style hadn't been added to `Spreadsheet` in the example above, then an exception would be thrown.
+
+
+## Cell value converter
+If you need more flexibility in how property values are mapped to cells, then you can create an implementation of `CellValueConverter<T>` which can be used by the generated code. `CellValueConverter<T>` is an abstract class and derived classes must implement a method that takes the property value as input, and returns a `DataCell`. To instruct the source generator to use your implementation, the property must have the `CellValueConverter` attribute with a `typeof` operator.
+
+Here is an example where we will show `N/A` for a person when the age is `null`:
+
+```csharp
+public class Person
+{
+    public string LastName { get; set; }
+
+    public string FirstName { get; set; }
+
+    [CellValueConverter(typeof(AgeConverter))]
+    public int? Age { get; set; }
+}
+
+public class AgeConverter : CellValueConverter<int?>
+{
+    public override DataCell ConvertToDataCell(int? age)
+    {
+        return age is null
+            ? new DataCell("N/A")
+            : new DataCell(age.Value);
+    }
+}
+```
