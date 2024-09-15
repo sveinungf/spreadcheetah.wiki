@@ -60,6 +60,16 @@ await spreadsheet.FinishAsync();
 If we have multiple instances of `Person`, we can also use `Spreadsheet.AddRangeAsRowsAsync` which accepts and `IEnumerable<T>`.
 
 
+## Supported property types
+The source generator only considers instance properties with public getters. These types (and their nullable variants) are supported:
+- `string`
+- `int`, `long`
+- `decimal`, `double`, `float`
+- `bool`
+- `DateTime`
+
+Other types can be used if the property has a [CellValueConverter](#cell-value-converter).
+
 ## Column header
 A common use case is to first create a header row before creating rows with values. The source generator can be used to generate the header names as well. `Spreadsheet` has an `AddHeaderRowAsync` method that will add a row of header names to the worksheet. Similarly to `AddAsRowAsync`, the generated metadata type must be passed as an argument. An optional `StyleId` can also be passed as the second argument.
 
@@ -84,10 +94,10 @@ Here is an example of that:
 ```csharp
 public class Person
 {
-    public string LastName { get; set; }
-
     [ColumnHeader("First name")]
     public string FirstName { get; set; }
+
+    public string LastName { get; set; }
 
     public string? MiddleName { get; set; }
 }
@@ -98,10 +108,10 @@ You can also reference resource (`.resx`) files. For example if we have `MyResou
 ```csharp
 public class Person
 {
-    public string LastName { get; set; }
-
     [ColumnHeader(typeof(MyResources), nameof(MyResources.Header_FirstName)]
     public string FirstName { get; set; }
+
+    public string LastName { get; set; }
 
     public string? MiddleName { get; set; }
 }
@@ -119,9 +129,9 @@ Here is an example:
 public class Person
 {
     [ColumnWidth(20)]
-    public string LastName { get; set; }
-
     public string FirstName { get; set; }
+
+    public string LastName { get; set; }
 
     public string? MiddleName { get; set; }
 }
@@ -192,14 +202,14 @@ Here the `MiddleName` property implicitly gets a column order value of 2. Note t
 ## Cell style
 To have style on a cell when using the source generator, you need to create a named style on `Spreadsheet`, and then reference the style name in the `CellStyle` attribute. The named style must be created before the first call to `AddAsRowAsync`.
 
-Here is an example of how to get the last name of `Person` in bold:
+Here is an example of how to get the first name of `Person` in bold:
 ```csharp
 public class Person
 {
     [CellStyle("My bold style")]
-    public string LastName { get; set; }
-
     public string FirstName { get; set; }
+
+    public string LastName { get; set; }
 
     public string? MiddleName { get; set; }
 }
@@ -225,8 +235,6 @@ await spreadsheet.AddAsRowAsync(person, PersonContext.Default.Person);
 await spreadsheet.FinishAsync();
 ```
 
-If the named style hadn't been added to `Spreadsheet` in the example above, then an exception would be thrown.
-
 
 ## Cell value converter
 If you need more flexibility in how property values are mapped to cells, then you can create an implementation of `CellValueConverter<T>` which can be used by the generated code. `CellValueConverter<T>` is an abstract class and derived classes must implement a method that takes the property value as input, and returns a `DataCell`. To instruct the source generator to use your implementation, the property must have the `CellValueConverter` attribute with a `typeof` operator.
@@ -236,9 +244,9 @@ Here is an example where we will show `N/A` for a person when the age is `null`:
 ```csharp
 public class Person
 {
-    public string LastName { get; set; }
-
     public string FirstName { get; set; }
+
+    public string LastName { get; set; }
 
     [CellValueConverter(typeof(AgeConverter))]
     public int? Age { get; set; }
@@ -252,5 +260,27 @@ public class AgeConverter : CellValueConverter<int?>
             ? new DataCell("N/A")
             : new DataCell(age.Value);
     }
+}
+```
+
+Properties can also be of custom types when they have a declared `CellValueConverter<T>`. Here is an example where we are using a custom type for `FirstName` and `LastName`:
+
+```csharp
+public record Name(string Value);
+
+public class Person
+{
+    [CellValueConverter(typeof(NameConverter))]
+    public Name FirstName { get; set; }
+
+    [CellValueConverter(typeof(NameConverter))]
+    public Name LastName { get; set; }
+
+    public int? Age { get; set; }
+}
+
+public class NameConverter : CellValueConverter<Name>
+{
+    public override DataCell ConvertToDataCell(Name name) => new(name.Value);
 }
 ```
