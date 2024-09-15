@@ -59,45 +59,6 @@ await spreadsheet.FinishAsync();
 
 If we have multiple instances of `Person`, we can also use `Spreadsheet.AddRangeAsRowsAsync` which accepts and `IEnumerable<T>`.
 
-## Column order
-By default, the column order is determined by the property order in the C# type. The column order can be changed by reordering the properties, or by using the `ColumnOrder` attribute.
-
-The `ColumnOrder` attribute can be placed on one or more of the properties. The properties are then ordered by the attribute values in ascending order. In the following example, the column order becomes `FirstName`, `MiddleName`, `LastName`:
-
-```csharp
-public class Person
-{
-    [ColumnOrder(3)]
-    public string LastName { get; set; }
-
-    [ColumnOrder(1)]
-    public string FirstName { get; set; }
-
-    [ColumnOrder(2)]
-    public string? MiddleName { get; set; }
-}
-```
-
-The column order values decides the ordering between the columns, and the values don't need to match the actual column numbers in the worksheet. Two properties can not have the same column order value, and attempting to have that will lead to a build error.
-
-Properties without the attribute will get a column order value implicitly. The implicit value will be the lowest number greater than 0 that has not been used on any other column.
-
-The following snippet shows an example which will create the same column order as in the previous example (`FirstName`, `MiddleName`, `LastName`):
-
-```csharp
-public class Person
-{
-    [ColumnOrder(10)]
-    public string LastName { get; set; }
-
-    [ColumnOrder(1)]
-    public string FirstName { get; set; }
-
-    public string? MiddleName { get; set; }
-}
-```
-
-Here the `MiddleName` property implicitly gets a column order value of 2. Note that `LastName` will be in the third column, since column order values just decides the ordering, and not the actual column number.
 
 ## Column header
 A common use case is to first create a header row before creating rows with values. The source generator can be used to generate the header names as well. `Spreadsheet` has an `AddHeaderRowAsync` method that will add a row of header names to the worksheet. Similarly to `AddAsRowAsync`, the generated metadata type must be passed as an argument. An optional `StyleId` can also be passed as the second argument.
@@ -147,6 +108,86 @@ public class Person
 ```
 
 If there are multiple translations for the resource, then similarly to a call to `MyResources.Header_FirstName` directly, the current culture will determine which translation gets used. Note that the resource file must have a public access modifier. This feature is not just limited to resource files, and can also similarly reference other public static properties.
+
+
+## Column width
+The default width for columns is 8.43 (defined by Excel). A custom width can be set by using the `ColumnWidth` attribute on a property. The width must be between 0 and 255.
+
+Here is an example:
+
+```csharp
+public class Person
+{
+    [ColumnWidth(20)]
+    public string LastName { get; set; }
+
+    public string FirstName { get; set; }
+
+    public string? MiddleName { get; set; }
+}
+```
+
+For `ColumnWidth` attributes to take effect, the metadata type created by the source generator must be used when starting the worksheet. There are two ways of doing that, one is to pass the metadata type to `StartWorksheetAsync` like in this example:
+
+```csharp
+// Option 1: Pass the metadata type to StartWorksheetAsync.
+await spreadsheet.StartWorksheetAsync("Sheet", PersonContext.Default.Person);
+```
+
+The other option is to first call `CreateWorksheetOptions()` on the metadata type. This will create a `WorksheetOptions` instance which have the column widths set from the `ColumnWidth` attributes. Then pass the instance to `StartWorksheetAsync`. This option allows setting other worksheet options if needed.
+
+```csharp
+// Option 2: Create an instance of WorksheetOptions from the metadata type.
+var options = PersonContext.Default.Person.CreateWorksheetOptions();
+
+// Can now set additional options, for example frozen columns.
+options.FrozenColumns = 1;
+
+// Pass the instance to StartWorksheetAsync.
+await spreadsheet.StartWorksheetAsync("Sheet", options);
+```
+
+
+## Column order
+By default, the column order is determined by the property order in the C# type. The column order can be changed by reordering the properties, or by using the `ColumnOrder` attribute.
+
+The `ColumnOrder` attribute can be placed on one or more of the properties. The properties are then ordered by the attribute values in ascending order. In the following example, the column order becomes `FirstName`, `MiddleName`, `LastName`:
+
+```csharp
+public class Person
+{
+    [ColumnOrder(3)]
+    public string LastName { get; set; }
+
+    [ColumnOrder(1)]
+    public string FirstName { get; set; }
+
+    [ColumnOrder(2)]
+    public string? MiddleName { get; set; }
+}
+```
+
+The column order values decides the ordering between the columns, and the values don't need to match the actual column numbers in the worksheet. Two properties can not have the same column order value, and attempting to have that will lead to a build error.
+
+Properties without the attribute will get a column order value implicitly. The implicit value will be the lowest number greater than 0 that has not been used on any other column.
+
+The following snippet shows an example which will create the same column order as in the previous example (`FirstName`, `MiddleName`, `LastName`):
+
+```csharp
+public class Person
+{
+    [ColumnOrder(10)]
+    public string LastName { get; set; }
+
+    [ColumnOrder(1)]
+    public string FirstName { get; set; }
+
+    public string? MiddleName { get; set; }
+}
+```
+
+Here the `MiddleName` property implicitly gets a column order value of 2. Note that `LastName` will be in the third column, since column order values just decides the ordering, and not the actual column number.
+
 
 ## Cell style
 To have style on a cell when using the source generator, you need to create a named style on `Spreadsheet`, and then reference the style name in the `CellStyle` attribute. The named style must be created before the first call to `AddAsRowAsync`.
