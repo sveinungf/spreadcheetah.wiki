@@ -68,7 +68,7 @@ The source generator only considers instance properties with public getters. The
 - `bool`
 - `DateTime`
 
-Other types can be used if the property has a [CellValueConverter](#cell-value-converter).
+Other types can be used if the property has a [cell value converter](#cell-value-converter).
 
 ## Column header
 A common use case is to first create a header row before creating rows with values. The source generator can be used to generate the header names as well. `Spreadsheet` has an `AddHeaderRowAsync` method that will add a row of header names to the worksheet. Similarly to `AddAsRowAsync`, the generated metadata type must be passed as an argument. An optional `StyleId` can also be passed as the second argument.
