@@ -69,7 +69,7 @@ The source generator only considers instance properties with public getters. The
 - `bool`
 - `DateTime`
 
-Other types can be used if the property has a [cell value converter](#cell-value-converter).
+Properties of these types will automatically become columns and row cells. Other types can be used if the property has a [cell value converter](#cell-value-converter).
 
 ## Column header
 A common use case is to first create a header row before creating rows with values. The source generator can be used to generate the header names as well. `Spreadsheet` has an `AddHeaderRowAsync` method that will add a row of header names to the worksheet. Similarly to `AddAsRowAsync`, the generated metadata type must be passed as an argument. An optional `StyleId` can also be passed as the second argument.
@@ -200,8 +200,34 @@ public class Person
 Here the `Age` property implicitly gets a column order value of 2. Note that `LastName` will be in the third column, since column order values just decides the ordering, and not the actual column number.
 
 
+
+## Cell format
+You can set a number format for cells by using the `CellFormat` attribute. The format can either be one of the standard number formats from the `StandardNumberFormat` enum, or you can set a custom format. Here is an example:
+
+```csharp
+using SpreadCheetah.SourceGeneration;
+using SpreadCheetah.Styling;
+
+namespace MyNamespace;
+
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    [CellFormat(StandardNumberFormat.LongDate)]
+    public DateTime DateOfBirth { get; set; }
+
+    [CellFormat("#.0#")]
+    public decimal Age { get; set; }
+}
+```
+
+
+
 ## Cell style
-To have style on a cell when using the source generator, you need to create a named style on `Spreadsheet`, and then reference the style name in the `CellStyle` attribute. The named style must be created before the first call to `AddAsRowAsync`.
+To have a more complex style on a cell when using the source generator, you need to create a named style on `Spreadsheet`, and then reference the style name with the `CellStyle` attribute. The named style must be created before the first call to `AddAsRowAsync`.
 
 Here is an example of how to get the first name of `Person` in bold:
 ```csharp
@@ -285,6 +311,23 @@ public class NameConverter : CellValueConverter<Name>
     public override DataCell ConvertToDataCell(Name name) => new(name.Value);
 }
 ```
+
+
+## Ignoring properties
+Properties of supported types will automatically become columns and row cells. You can ignore properties with the `ColumnIgnore` attribute:
+
+```csharp
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    [ColumnIgnore]
+    public int? Age { get; set; }
+}
+```
+
 
 
 ## Inheritance
