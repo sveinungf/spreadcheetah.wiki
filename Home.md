@@ -25,6 +25,7 @@ Worksheet options
 Data validations for
 - Decimal
 - Integer
+- DateTime
 - Text length
 - Values from a list
 - Values from a range of cells
