@@ -53,6 +53,7 @@ await spreadsheet.FinishAsync();
 
 
 ### Example with multiple tables
+A worksheet can have multiple tables, but only one table can be active at a time. Before starting a new table, the previous table must be finished by calling `FinishTableAsync`.
 ```cs
 await using var outputStream = File.Create("table-multiple.xlsx");
 await using var spreadsheet = await Spreadsheet.CreateNewAsync(outputStream);
@@ -85,3 +86,31 @@ await spreadsheet.FinishAsync();
 #### Result
 ![image](https://github.com/user-attachments/assets/ab2c2e02-adaa-44be-b9a1-1f1bc0766232)
 
+
+### Example with calculated column
+A calculated column can be created with a formula. Note that formulas must use the Open XML syntax, which in some cases has some differences compared to the formula syntax in Excel. E.g. `[#This Row],` in the Open XML syntax is equivalent to `@` in the Excel syntax.
+```cs
+await using var outputStream = File.Create("table-calculated-column.xlsx");
+await using var spreadsheet = await Spreadsheet.CreateNewAsync(outputStream);
+
+var worksheetOptions = new WorksheetOptions();
+worksheetOptions.Column(1).Width = 18;
+await spreadsheet.StartWorksheetAsync("Sheet", worksheetOptions);
+
+var table = new Table(TableStyle.Medium4, "MyProductTable");
+spreadsheet.StartTable(table);
+
+string[] headerNames = ["Product", "Qtr 1", "Qtr 2", "Total"];
+var grandTotalFormula = new Formula("SUM(MyProductTable[[#This Row],[Qtr 1]:[Qtr 2]])");
+Cell[] chocolate = [new("Chocolate"), new(744), new(162), new Cell(grandTotalFormula)];
+Cell[] tomatoes = [new("Tomatoes"), new(345), new(377), new Cell(grandTotalFormula)];
+
+await spreadsheet.AddHeaderRowAsync(headerNames);
+await spreadsheet.AddRowAsync(chocolate);
+await spreadsheet.AddRowAsync(tomatoes);
+
+await spreadsheet.FinishAsync();
+```
+
+#### Result
+![image](https://github.com/user-attachments/assets/fc663284-3db2-4c27-8920-44b61c1bf237)
