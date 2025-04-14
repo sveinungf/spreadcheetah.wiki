@@ -11,7 +11,7 @@ Cell styling
 - Alignment (horizontal/vertical, wrapping text, indentation)
 - Borders
 - Fill color
-- Fonts (font name, size, color, bold, italic, strikethrough)
+- Fonts (font name, size, color, bold, italic, underline, strikethrough)
 - Number format (custom or standard)
 
 Worksheet options
@@ -34,6 +34,7 @@ Other
 - Formulas
 - Merging cells
 - Plain-text notes (formerly called "comments" in earlier versions of Excel)
+- [Tables](https://github.com/sveinungf/spreadcheetah/wiki/Tables)
 - [Adding embedded images](https://github.com/sveinungf/spreadcheetah/wiki/Adding-an-embedded-image)
 
 \
