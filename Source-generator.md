@@ -68,6 +68,7 @@ The source generator only considers instance properties with public getters. The
 - `decimal`, `double`, `float`
 - `bool`
 - `DateTime`
+- `Formula`
 
 Properties of these types will automatically become columns and row cells. Other types can be used if the property has a [cell value converter](#cell-value-converter).
 
