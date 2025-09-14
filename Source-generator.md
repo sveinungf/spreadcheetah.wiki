@@ -69,8 +69,9 @@ The source generator only considers instance properties with public getters. The
 - `bool`
 - `DateTime`
 - `Formula`
+- `Uri`
 
-Properties of these types will automatically become columns and row cells. Other types can be used if the property has a [cell value converter](#cell-value-converter).
+Properties of these types will automatically become columns and row cells. `Uri` properties become cells with `HYPERLINK` formulas. Other types can be used if the property has a [cell value converter](#cell-value-converter).
 
 ## Column header
 A common use case is to first create a header row before creating rows with values. The source generator can be used to generate the header names as well. `Spreadsheet` has an `AddHeaderRowAsync` method that will add a row of header names to the worksheet. Similarly to `AddAsRowAsync`, the generated metadata type must be passed as an argument. An optional `StyleId` can also be passed as the second argument.
@@ -261,6 +262,23 @@ var person = new Person
 await spreadsheet.AddAsRowAsync(person, PersonContext.Default.Person);
 
 await spreadsheet.FinishAsync();
+```
+
+
+## Truncate cell value
+The `CellValueTruncate` attribute can be used to truncate `string` values when they are being mapped to cells. The attribute has a parameter for the max length. If the value is shorter than the max length, then the whole value will be used.
+
+Here is an example where the first name will be truncated to 30 characters:
+```csharp
+public class Person
+{
+    [CellValueTruncate(30)]
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    public int? Age { get; set; }
+}
 ```
 
 
