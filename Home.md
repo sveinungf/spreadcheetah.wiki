@@ -30,6 +30,10 @@ Cell styling
 - Fonts (font name, size, color, bold, italic, underline, strikethrough)
 - Number format (custom or standard)
 
+Default styling
+- Column and row styles
+- Global default font
+
 Worksheet options
 - Setting column width
 - Setting row height
