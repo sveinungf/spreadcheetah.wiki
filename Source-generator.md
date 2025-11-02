@@ -123,8 +123,59 @@ public class Person
 If there are multiple translations for the resource, then similarly to a call to `MyResources.Header_FirstName` directly, the current culture will determine which translation gets used. Note that the resource file must have a public access modifier. This feature is not just limited to resource files, and can also similarly reference other public static properties.
 
 
+## Infer column headers
+If all properties should have a column header from a resource file, then these can be automatically inferred using the `InferColumnHeaders` attribute. The source generator will then look for resource keys based on the property names.
+
+In the example below, the source generator will look for resource keys `FirstName`, `LastName`, and `Age` on `MyResources`:
+
+```csharp
+[InferColumnHeaders(typeof(MyResources))]
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    public int? Age { get; set; }
+}
+```
+
+ If a resource key is missing, a build warning is emitted. If the resource keys should follow a naming convention, an optional prefix or suffix can also be used.
+
+ In the example below, the source generator will look for resource keys `Header_FirstName`, `Header_LastName`, and `Header_Age` on `MyResources`:
+
+ ```csharp
+[InferColumnHeaders(typeof(MyResources), Prefix = "Header_")]
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    public int? Age { get; set; }
+}
+```
+
+If there is also a `ColumnHeader` attribute present on a property, then that will be used instead.
+
+ In the example below, the source generator will look for resource keys `Header_FirstName` and `Header_LastName` on `MyResources`, and will use `"How old?"` as the column header for the `Age` property:
+
+  ```csharp
+[InferColumnHeaders(typeof(MyResources), Prefix = "Header_")]
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    [ColumnHeader("How old?")]
+    public int? Age { get; set; }
+}
+```
+
+
 ## Column width
-The default width for columns is 8.43 (defined by Excel). A custom width can be set by using the `ColumnWidth` attribute on a property. The width must be between 0 and 255.
+The default width for columns is 8.43 in Excel. A custom width can be set by using the `ColumnWidth` attribute on a property. The width must be between 0 and 255.
 
 Here is an example:
 
