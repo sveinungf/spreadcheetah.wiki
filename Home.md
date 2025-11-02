@@ -39,6 +39,7 @@ Worksheet options
 - Setting row height
 - Freezing columns and rows
 - Hiding columns
+- Hiding gridlines
 - Hiding worksheets
 - Auto filter
 
