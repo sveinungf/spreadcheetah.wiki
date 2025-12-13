@@ -53,7 +53,7 @@ Data validations for
 
 Other
 - Formulas
-- Merging cells
+- [Merging cells](https://github.com/sveinungf/spreadcheetah/wiki/Merging-cells)
 - Plain-text notes (formerly called "comments" in earlier versions of Excel)
 - [Tables](https://github.com/sveinungf/spreadcheetah/wiki/Tables)
 - [Adding embedded images](https://github.com/sveinungf/spreadcheetah/wiki/Adding-an-embedded-image)
