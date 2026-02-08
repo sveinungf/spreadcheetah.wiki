@@ -114,3 +114,39 @@ await spreadsheet.FinishAsync();
 
 #### Result
 ![image](https://github.com/user-attachments/assets/fc663284-3db2-4c27-8920-44b61c1bf237)
+
+
+### Example with cell styling
+
+The cells in the main part of a table can be styled like regular cells. Cells in the total row can be styled by using `TotalRowStyle` on table column options:
+
+```csharp
+await using var outputStream = File.Create("table-total-row.xlsx");
+await using var spreadsheet = await Spreadsheet.CreateNewAsync(outputStream);
+
+var worksheetOptions = new WorksheetOptions();
+worksheetOptions.Column(2).Width = 18;
+await spreadsheet.StartWorksheetAsync("Sheet", worksheetOptions);
+
+var table = new Table(TableStyle.Medium3);
+table.Column(1).TotalRowLabel = "Average";
+table.Column(2).TotalRowFunction = TableTotalRowFunction.Average;
+table.Column(2).TotalRowStyle = new Style { Fill = { Color = Color.Red } };
+spreadsheet.StartTable(table);
+
+var greenStyle = new Style { Fill = { Color = Color.Green } };
+var greenStyleId = spreadsheet.AddStyle(greenStyle);
+
+string[] headerNames = ["City", "Temperature (°C)"];
+Cell[] paris = [new Cell("Paris"), new Cell(14, greenStyleId)];
+Cell[] bangkok = [new Cell("Bangkok"), new Cell(34, greenStyleId)];
+
+await spreadsheet.AddHeaderRowAsync(headerNames);
+await spreadsheet.AddRowAsync(paris);
+await spreadsheet.AddRowAsync(bangkok);
+
+await spreadsheet.FinishAsync();
+```
+
+#### Result
+<img width="570" height="197" alt="table style" src="https://github.com/user-attachments/assets/525fe49c-0b4a-47b0-833f-6e444a3f27fa" />
