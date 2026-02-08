@@ -36,6 +36,7 @@ Worksheet options
 - Hiding gridlines
 - Hiding worksheets
 - Auto filter
+- Tab color
 
 Data validations for
 - Decimal
@@ -48,6 +49,7 @@ Data validations for
 Other
 - Formulas
 - [Merging cells](https://github.com/sveinungf/spreadcheetah/wiki/Merging-cells)
+- [Row grouping](https://github.com/sveinungf/spreadcheetah/wiki/Row-grouping)
 - Plain-text notes (formerly called "comments" in earlier versions of Excel)
 - [Tables](https://github.com/sveinungf/spreadcheetah/wiki/Tables)
 - [Adding embedded images](https://github.com/sveinungf/spreadcheetah/wiki/Adding-an-embedded-image)
