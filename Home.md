@@ -47,7 +47,8 @@ Data validations for
 - Values from a range of cells
 
 Other
-- Formulas
+- Formulas (A1 or R1C1 notation)
+- [Conditional formatting](https://github.com/sveinungf/spreadcheetah/wiki/Conditional-formatting) (only "unique values" rules for now)
 - [Merging cells](https://github.com/sveinungf/spreadcheetah/wiki/Merging-cells)
 - [Row grouping](https://github.com/sveinungf/spreadcheetah/wiki/Row-grouping)
 - Plain-text notes (formerly called "comments" in earlier versions of Excel)
