@@ -212,6 +212,28 @@ await spreadsheet.StartWorksheetAsync("Sheet", options);
 ```
 
 
+## Default column width
+If multiple columns should have the same custom width, you can use the `DefaultColumnWidth` attribute on the class level:
+
+```csharp
+[DefaultColumnWidth(20)]
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    [ColumnWidth(10)]
+    public int? Age { get; set; }
+}
+```
+
+In the above example, both the `FirstName` and `LastName` columns get a width of 20. The `ColumnWidth` attribute takes a stronger precedence, so the `Age` column gets a width of 10.
+
+Similarly as for the `ColumnWidth` attribute, the metadata type created by the source generator must also be used here when starting the worksheet.
+
+
+
 ## Column order
 By default, the column order is determined by the property order in the C# type. The column order can be changed by reordering the properties, or by using the `ColumnOrder` attribute.
 
