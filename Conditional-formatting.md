@@ -18,7 +18,7 @@ spreadsheet.AddConditionalFormatRule(cellRange, rule);
 DataCell[] row = [new(1), new(2), new(3), new(3), new(1)];
 await spreadsheet.AddRowAsync(row);
 
-await spreadsheet.FinishAsync(Token);
+await spreadsheet.FinishAsync();
 ```
 
 #### Result
