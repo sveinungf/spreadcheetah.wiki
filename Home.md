@@ -32,7 +32,7 @@ Worksheet options
 - Setting column width
 - Setting row height
 - Freezing columns and rows
-- Hiding columns
+- Hiding columns and rows
 - Hiding gridlines
 - Hiding worksheets
 - Auto filter
@@ -46,11 +46,19 @@ Data validations for
 - Values from a list
 - Values from a range of cells
 
+Conditional formatting ([wiki page](https://github.com/sveinungf/spreadcheetah/wiki/Conditional-formatting))
+- Unique values
+- Duplicate values
+- Comparison against numeric value (e.g. GreaterThan, LessThan, etc.)
+- Comparison against numeric range (e.g. Between, NotBetween)
+- Comparison against average value (e.g. AboveAverage, BelowAverage, etc.)
+- Matching formula
+
 Other
 - Formulas (A1 or R1C1 notation)
-- [Conditional formatting](https://github.com/sveinungf/spreadcheetah/wiki/Conditional-formatting) (only "unique values" rules for now)
 - [Merging cells](https://github.com/sveinungf/spreadcheetah/wiki/Merging-cells)
 - [Row grouping](https://github.com/sveinungf/spreadcheetah/wiki/Row-grouping)
+- Column grouping
 - Plain-text notes (formerly called "comments" in earlier versions of Excel)
 - [Tables](https://github.com/sveinungf/spreadcheetah/wiki/Tables)
 - [Adding embedded images](https://github.com/sveinungf/spreadcheetah/wiki/Adding-an-embedded-image)
